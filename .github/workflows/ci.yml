@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify required files exist
+        run: |
+          echo "Checking required portfolio files..."
+
+          files=(
+            "README.md"
+            "profile/guruambati.md"
+            "docs/resume-bullets-master.md"
+            "docs/interview-prep.md"
+            "docs/skills-matrix.md"
+            "docs/ai-qa-roadmap.md"
+            "diagrams/portfolio-overview.md"
+          )
+
+          all_ok=true
+          for f in "${files[@]}"; do
+            if [ -f "$f" ]; then
+              echo "  ✓  $f"
+            else
+              echo "  ✗  MISSING: $f"
+              all_ok=false
+            fi
+          done
+
+          if [ "$all_ok" = false ]; then
+            echo "Portfolio is missing required files."
+            exit 1
+          fi
+
+          echo "All required portfolio files present."
+
+      - name: Check README word count
+        run: |
+          wc=$(wc -w < README.md)
+          echo "README word count: $wc"
+          if [ "$wc" -lt 200 ]; then
+            echo "README is too short (< 200 words). Please expand it."
+            exit 1
+          fi
+
+      - name: Validate Mermaid diagrams exist in README
+        run: |
+          if grep -q '```mermaid' README.md; then
+            echo "✓  Mermaid diagrams found in README"
+          else
+            echo "✗  No Mermaid diagrams found in README"
+            exit 1
+          fi
+
+      - name: Check all docs files are non-empty
+        run: |
+          for f in docs/*.md diagrams/*.md profile/*.md; do
+            size=$(wc -c < "$f")
+            if [ "$size" -lt 100 ]; then
+              echo "✗  File too small: $f ($size bytes)"
+              exit 1
+            fi
+            echo "  ✓  $f ($size bytes)"
+          done
