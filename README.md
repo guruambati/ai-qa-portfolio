@@ -60,7 +60,7 @@ graph TD
 | 8 | [ai-api-contract-testing-framework](https://github.com/guruambati/ai-api-contract-testing-framework) | LLM API contracts, retry, rate-limit, schema regression | 62 | Python, pytest, mock server |
 | 9 | [synthetic-test-data-generator](https://github.com/guruambati/synthetic-test-data-generator) | Seed-based test data: customers, ML features, edge cases | 62 | Python, pytest, stdlib only |
 | 10 | [prompt-engineering-test-lab](https://github.com/guruambati/prompt-engineering-test-lab) | Prompt quality, injection resistance, consistency scoring | 64 | Python, pytest, Jaccard similarity |
-| 11 | [ai-qa-portfolio](https://github.com/guruambati/ai-qa-portfolio) | Master portfolio: roadmap, skills, interview prep | — | Markdown, Mermaid |
+| 11 | [ai-qa-portfolio](https://github.com/guruambati/ai-qa-portfolio) | Master portfolio: roadmap and skills matrix | — | Markdown, Mermaid |
 
 **Total: 642+ tests across 10 active repositories, all with GitHub Actions CI.**
 
@@ -140,14 +140,6 @@ gantt
 AI QA Engineer · GenAI QA Engineer · LLM Evaluation Engineer · AI SDET
 
 ---
-
-## Resume Bullets
-
-See [`docs/resume-bullets-master.md`](docs/resume-bullets-master.md)
-
-## Interview Prep
-
-See [`docs/interview-prep.md`](docs/interview-prep.md)
 
 ## Full Roadmap
 
