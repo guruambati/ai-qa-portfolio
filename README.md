@@ -129,7 +129,7 @@ gantt
 **Professional Experience:**
 - SDET at Fortinet — Selenium, Playwright, RestAssured, API automation, Java, Python
 - Experience with Jenkins, Docker, Kubernetes, Linux CLI, AWS/S3
-- ICBC and SVB automation experience
+- ICBC automation experience
 
 **Currently Building:**
 - DeepEval integration for LLM evaluation
